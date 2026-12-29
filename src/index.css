@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+/*
+  VU AI AGENT CEO — design tokens
+  "Ánh sáng – Trí tuệ – Minh bạch – Dịu ấm" (Chân – Thiện – Mỹ)
+  No red as a primary UI colour, by design.
+*/
+:root {
+  --cosmic: #07182a;
+  --sapphire: #102f50;
+  --wisdom: #1d4e78;
+  --light-blue: #86c5e8;
+  --gold: #e8b84d;
+  --gold-ink: #122035;
+  --pearl: #f8f7f1;
+  --silver: #c5d0d9;
+
+  --bg: var(--pearl);
+  --bg-soft: #f1efe4;
+  --surface: #ffffff;
+  --surface-soft: #eef3f7;
+  --ink: #122035;
+  --ink-soft: #3d546e;
+  --line: #d9e1e8;
+  --accent: var(--wisdom);
+  --accent-soft: #e3edf5;
+  --header-bg: rgba(248, 247, 241, 0.88);
+  --shadow: 0 18px 45px -22px rgba(16, 47, 80, 0.35);
+  --radius: 1.25rem;
+}
+
+:root[data-theme='dark'] {
+  --bg: var(--cosmic);
+  --bg-soft: #0a2038;
+  --surface: #102f50;
+  --surface-soft: #14365c;
+  --ink: #f2f6fa;
+  --ink-soft: #b9cbd9;
+  --line: #24507c;
+  --accent: var(--light-blue);
+  --accent-soft: #173d63;
+  --header-bg: rgba(7, 24, 42, 0.88);
+  --shadow: 0 18px 45px -20px rgba(0, 0, 0, 0.65);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.font-serif-display {
+  font-family: 'Noto Serif', Georgia, 'Times New Roman', serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Cosmic hero panel — always deep sapphire, in both themes */
+.hero-cosmic {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 68%, rgba(134, 197, 232, 0.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 14%, rgba(255, 243, 214, 0.95) 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 42%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 18%, rgba(134, 197, 232, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 58%, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 82%, rgba(232, 184, 77, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 86%, rgba(255, 243, 214, 0.8) 50%, transparent 51%),
+    radial-gradient(ellipse 70% 55% at 50% 115%, rgba(232, 184, 77, 0.28), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% -10%, rgba(134, 197, 232, 0.22), transparent 65%),
+    linear-gradient(160deg, #0a2038 0%, var(--cosmic) 45%, var(--sapphire) 100%);
+  color: #f2f6fa;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition-transform duration-200 hover:-translate-y-0.5;
+    background: var(--gold);
+    color: var(--gold-ink);
+    box-shadow: 0 12px 28px -12px rgba(232, 184, 77, 0.75);
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors duration-200;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background: var(--accent-soft);
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors duration-200;
+    border: 1.5px solid rgba(134, 197, 232, 0.75);
+    color: #eaf4fb;
+    background: rgba(16, 47, 80, 0.35);
+  }
+  .btn-ghost-light:hover {
+    background: rgba(29, 78, 120, 0.55);
+  }
+  .card {
+    @apply rounded-[var(--radius)] p-6 sm:p-7;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .eyebrow {
+    @apply text-sm font-bold uppercase tracking-[0.18em];
+    color: var(--accent);
+  }
+  .demo-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider;
+    background: var(--gold);
+    color: var(--gold-ink);
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
